@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="forest">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hapto — Build Better Habits</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body class="min-h-screen transition-all duration-500">
+
+  <!-- ── NAV ─────────────────────────────────────────────────────────── -->
+  <nav id="navbar" class="navbar fixed top-0 left-0 right-0 z-50 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="logo-mark w-9 h-9 rounded-xl flex items-center justify-center text-white font-black text-lg">H</div>
+      <span class="brand-name text-2xl font-black tracking-tight">hapto</span>
+    </div>
+    <div class="flex items-center gap-1" id="navLinks">
+      <button onclick="navigate('tracker')" class="nav-btn" data-page="tracker">Tracker</button>
+      <button onclick="navigate('dashboard')" class="nav-btn" data-page="dashboard">Dashboard</button>
+      <button onclick="navigate('about')" class="nav-btn" data-page="about">About</button>
+      <button onclick="navigate('theme')" class="nav-btn" data-page="theme">Theme</button>
+      <button onclick="handleAuthNav()" id="authNavBtn" class="nav-auth-btn ml-2">Login</button>
+    </div>
+    <button id="mobileMenuBtn" class="mobile-menu-btn md:hidden" onclick="toggleMobileMenu()">☰</button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed top-16 left-0 right-0 z-40 hidden px-4 py-3 flex-col gap-1">
+    <button onclick="navigate('tracker'); toggleMobileMenu()" class="nav-btn w-full text-left">Tracker</button>
+    <button onclick="navigate('dashboard'); toggleMobileMenu()" class="nav-btn w-full text-left">Dashboard</button>
+    <button onclick="navigate('about'); toggleMobileMenu()" class="nav-btn w-full text-left">About</button>
+    <button onclick="navigate('theme'); toggleMobileMenu()" class="nav-btn w-full text-left">Theme</button>
+    <button onclick="handleAuthNav(); toggleMobileMenu()" class="nav-auth-btn mt-1">Login</button>
+  </div>
+
+  <!-- ── MAIN CONTENT ──────────────────────────────────────────────────── -->
+  <main class="pt-20 min-h-screen">
+
+    <!-- ── LOGIN / REGISTER PAGE ─────────────────────────────────────── -->
+    <div id="page-auth" class="page hidden">
+      <div class="max-w-md mx-auto px-6 py-16">
+        <div class="auth-card p-8 rounded-3xl">
+          <div class="text-center mb-8">
+            <div class="logo-mark w-16 h-16 rounded-2xl flex items-center justify-center text-white font-black text-3xl mx-auto mb-4">H</div>
+            <h1 class="text-3xl font-black brand-name">hapto</h1>
+            <p class="auth-subtitle mt-1">Build habits that stick.</p>
+          </div>
+
+          <!-- Tabs -->
+          <div class="auth-tabs flex rounded-2xl p-1 mb-6">
+            <button onclick="switchAuthTab('login')" id="loginTab" class="auth-tab active flex-1 py-2 rounded-xl font-semibold text-sm transition-all">Login</button>
+            <button onclick="switchAuthTab('register')" id="registerTab" class="auth-tab flex-1 py-2 rounded-xl font-semibold text-sm transition-all">Register</button>
+          </div>
+
+          <!-- Login Form -->
+          <div id="loginForm">
+            <div class="space-y-4">
+              <div>
+                <label class="form-label block text-sm font-semibold mb-1">Email</label>
+                <input id="loginEmail" type="email" placeholder="you@example.com" class="form-input w-full px-4 py-3 rounded-xl" />
+              </div>
+              <div>
+                <label class="form-label block text-sm font-semibold mb-1">Password</label>
+                <input id="loginPassword" type="password" placeholder="••••••••" class="form-input w-full px-4 py-3 rounded-xl" />
+              </div>
+              <div id="loginError" class="error-msg hidden text-sm px-4 py-2 rounded-lg"></div>
+              <button onclick="handleLogin()" class="btn-primary w-full py-3 rounded-xl font-bold text-white mt-2">Sign In →</button>
+            </div>
+          </div>
+
+          <!-- Register Form -->
+          <div id="registerForm" class="hidden">
+            <div class="space-y-4">
+              <div>
+                <label class="form-label block text-sm font-semibold mb-1">Full Name</label>
+                <input id="regName" type="text" placeholder="Your name" class="form-input w-full px-4 py-3 rounded-xl" />
+              </div>
+              <div>
+                <label class="form-label block text-sm font-semibold mb-1">Email</label>
+                <input id="regEmail" type="email" placeholder="you@example.com" class="form-input w-full px-4 py-3 rounded-xl" />
+              </div>
+              <div>
+                <label class="form-label block text-sm font-semibold mb-1">Password</label>
+                <input id="regPassword" type="password" placeholder="••••••••" class="form-input w-full px-4 py-3 rounded-xl" />
+              </div>
+              <div id="registerError" class="error-msg hidden text-sm px-4 py-2 rounded-lg"></div>
+              <button onclick="handleRegister()" class="btn-primary w-full py-3 rounded-xl font-bold text-white mt-2">Create Account →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TRACKER PAGE ───────────────────────────────────────────────── -->
+    <div id="page-tracker" class="page hidden">
+      <div class="max-w-2xl mx-auto px-6 py-10">
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <h1 class="page-title text-4xl font-black">My Habits</h1>
+            <p class="page-subtitle text-sm mt-1">Your latest habits at a glance</p>
+          </div>
+          <button onclick="openAddModal()" class="btn-fab w-14 h-14 rounded-2xl flex items-center justify-center text-white text-2xl font-light shadow-lg hover:scale-105 transition-transform">+</button>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-3 gap-4 mb-8" id="trackerStats">
+          <div class="stat-card p-4 rounded-2xl text-center">
+            <div class="stat-num text-3xl font-black" id="statTotal">0</div>
+            <div class="stat-label text-xs font-semibold mt-1">Total</div>
+          </div>
+          <div class="stat-card p-4 rounded-2xl text-center">
+            <div class="stat-num text-3xl font-black" id="statDone">0</div>
+            <div class="stat-label text-xs font-semibold mt-1">Done Today</div>
+          </div>
+          <div class="stat-card p-4 rounded-2xl text-center">
+            <div class="stat-num text-3xl font-black" id="statStreak">0</div>
+            <div class="stat-label text-xs font-semibold mt-1">Best Streak</div>
+          </div>
+        </div>
+
+        <!-- Recent Habits -->
+        <div id="recentHabits" class="space-y-3">
+          <div class="empty-state text-center py-16">
+            <div class="text-5xl mb-4">🌱</div>
+            <p class="empty-title font-bold text-lg">No habits yet</p>
+            <p class="empty-sub text-sm mt-1">Tap + to plant your first habit</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DASHBOARD PAGE ─────────────────────────────────────────────── -->
+    <div id="page-dashboard" class="page hidden">
+      <div class="max-w-2xl mx-auto px-6 py-10">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="page-title text-4xl font-black">Dashboard</h1>
+            <p class="page-subtitle text-sm mt-1">Track your daily progress</p>
+          </div>
+          <button onclick="openAddModal()" class="btn-fab w-14 h-14 rounded-2xl flex items-center justify-center text-white text-2xl font-light shadow-lg hover:scale-105 transition-transform">+</button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar flex gap-2 mb-6 overflow-x-auto pb-1">
+          <button onclick="setFilter('all')" class="filter-btn active" data-filter="all">All</button>
+          <button onclick="setFilter('pending')" class="filter-btn" data-filter="pending">Pending</button>
+          <button onclick="setFilter('completed')" class="filter-btn" data-filter="completed">Completed</button>
+          <button onclick="setFilter('daily')" class="filter-btn" data-filter="daily">Daily</button>
+          <button onclick="setFilter('weekly')" class="filter-btn" data-filter="weekly">Weekly</button>
+        </div>
+
+        <!-- Active Habits -->
+        <div class="mb-8">
+          <h2 class="section-title text-sm font-bold uppercase tracking-widest mb-3">Active Habits</h2>
+          <div id="pendingHabits" class="space-y-3">
+            <div class="empty-state text-center py-10">
+              <div class="text-4xl mb-3">✨</div>
+              <p class="empty-sub text-sm">All done! Great work today.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Completed -->
+        <div id="completedSection">
+          <h2 class="section-title text-sm font-bold uppercase tracking-widest mb-3">✓ Completed Today</h2>
+          <div id="completedHabits" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ABOUT PAGE ─────────────────────────────────────────────────── -->
+    <div id="page-about" class="page hidden">
+      <div class="max-w-3xl mx-auto px-6 py-16">
+
+        <!-- Hero -->
+        <div class="text-center mb-16">
+          <div class="logo-mark w-20 h-20 rounded-3xl flex items-center justify-center text-white font-black text-4xl mx-auto mb-6 shadow-2xl">H</div>
+          <h1 class="page-title text-5xl font-black mb-4">About Hapto</h1>
+          <p class="about-lead text-lg max-w-xl mx-auto leading-relaxed">
+            Hapto is built on one simple belief — small, consistent actions compound into extraordinary lives.
+          </p>
+        </div>
+
+        <!-- Mission -->
+        <div class="about-card p-8 rounded-3xl mb-6">
+          <div class="text-3xl mb-4">🎯</div>
+          <h2 class="about-card-title text-xl font-black mb-3">Our Mission</h2>
+          <p class="about-text leading-relaxed">
+            We built Hapto to make habit tracking feel less like a chore and more like a ritual. Most apps overwhelm you with data. We focus on clarity — showing you exactly what matters, when it matters.
+          </p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="about-card p-6 rounded-3xl">
+            <div class="text-2xl mb-3">🔥</div>
+            <h3 class="about-card-title font-black mb-2">Streak Tracking</h3>
+            <p class="about-text text-sm leading-relaxed">Keep momentum alive. Every day you complete a habit, your streak grows. Break it and you'll know.</p>
+          </div>
+          <div class="about-card p-6 rounded-3xl">
+            <div class="text-2xl mb-3">🗂️</div>
+            <h3 class="about-card-title font-black mb-2">Smart Categories</h3>
+            <p class="about-text text-sm leading-relaxed">Organize habits by health, learning, mindfulness, productivity, and more. Find what you need, fast.</p>
+          </div>
+          <div class="about-card p-6 rounded-3xl">
+            <div class="text-2xl mb-3">🎨</div>
+            <h3 class="about-card-title font-black mb-2">Beautiful Themes</h3>
+            <p class="about-text text-sm leading-relaxed">Switch between Forest, Ocean, Dusk, and Midnight. Your tracker, your vibe.</p>
+          </div>
+          <div class="about-card p-6 rounded-3xl">
+            <div class="text-2xl mb-3">⚡</div>
+            <h3 class="about-card-title font-black mb-2">Instant Updates</h3>
+            <p class="about-text text-sm leading-relaxed">Check off a habit and watch your dashboard update in real time. No lag, no refresh needed.</p>
+          </div>
+        </div>
+
+        <!-- Philosophy -->
+        <div class="about-card p-8 rounded-3xl mb-6">
+          <div class="text-3xl mb-4">🌱</div>
+          <h2 class="about-card-title text-xl font-black mb-3">The Hapto Philosophy</h2>
+          <p class="about-text leading-relaxed mb-4">
+            We believe habits are the invisible architecture of your life. You don't decide your outcomes — your daily defaults do. Hapto is designed to make those defaults visible and changeable.
+          </p>
+          <p class="about-text leading-relaxed">
+            Whether you're building a morning meditation practice, a reading habit, or committing to daily exercise — Hapto gives you the structure without the rigidity. Miss a day? No shame. Pick it back up tomorrow. Progress, not perfection.
+          </p>
+        </div>
+
+        <!-- Built With -->
+        <div class="about-card p-6 rounded-3xl text-center">
+          <p class="about-text text-sm">Built with <span class="about-accent font-bold">Node.js</span> · <span class="about-accent font-bold">Express</span> · <span class="about-accent font-bold">Tailwind CSS</span> · <span class="about-accent font-bold">Vanilla JS</span></p>
+          <p class="about-text text-xs mt-2 opacity-60">Hapto v1.0 · Made with 💚 for habit builders</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── THEME PAGE ─────────────────────────────────────────────────── -->
+    <div id="page-theme" class="page hidden">
+      <div class="max-w-2xl mx-auto px-6 py-16">
+        <div class="text-center mb-12">
+          <h1 class="page-title text-4xl font-black mb-2">Choose Your Theme</h1>
+          <p class="page-subtitle">Make Hapto feel like yours</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="themeGrid">
+
+          <!-- Forest -->
+          <button onclick="applyTheme('forest')" class="theme-card" data-theme="forest">
+            <div class="theme-preview forest-preview rounded-2xl h-28 mb-4 flex items-end p-4">
+              <div class="flex gap-2">
+                <div class="w-8 h-8 rounded-lg bg-white/30 backdrop-blur"></div>
+                <div class="w-16 h-8 rounded-lg bg-white/20 backdrop-blur"></div>
+                <div class="w-10 h-8 rounded-lg bg-white/15 backdrop-blur"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-1">
+              <div>
+                <div class="theme-name font-black">Forest</div>
+                <div class="theme-desc text-xs mt-0.5">Earthy greens, grounded calm</div>
+              </div>
+              <div class="theme-check w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-bold"></div>
+            </div>
+          </button>
+
+          <!-- Ocean -->
+          <button onclick="applyTheme('ocean')" class="theme-card" data-theme="ocean">
+            <div class="theme-preview ocean-preview rounded-2xl h-28 mb-4 flex items-end p-4">
+              <div class="flex gap-2">
+                <div class="w-8 h-8 rounded-lg bg-white/30 backdrop-blur"></div>
+                <div class="w-16 h-8 rounded-lg bg-white/20 backdrop-blur"></div>
+                <div class="w-10 h-8 rounded-lg bg-white/15 backdrop-blur"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-1">
+              <div>
+                <div class="theme-name font-black">Ocean</div>
+                <div class="theme-desc text-xs mt-0.5">Deep blues, cool clarity</div>
+              </div>
+              <div class="theme-check w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-bold"></div>
+            </div>
+          </button>
+
+          <!-- Dusk -->
+          <button onclick="applyTheme('dusk')" class="theme-card" data-theme="dusk">
+            <div class="theme-preview dusk-preview rounded-2xl h-28 mb-4 flex items-end p-4">
+              <div class="flex gap-2">
+                <div class="w-8 h-8 rounded-lg bg-white/30 backdrop-blur"></div>
+                <div class="w-16 h-8 rounded-lg bg-white/20 backdrop-blur"></div>
+                <div class="w-10 h-8 rounded-lg bg-white/15 backdrop-blur"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-1">
+              <div>
+                <div class="theme-name font-black">Dusk</div>
+                <div class="theme-desc text-xs mt-0.5">Warm amber, golden hour</div>
+              </div>
+              <div class="theme-check w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-bold"></div>
+            </div>
+          </button>
+
+          <!-- Midnight -->
+          <button onclick="applyTheme('midnight')" class="theme-card" data-theme="midnight">
+            <div class="theme-preview midnight-preview rounded-2xl h-28 mb-4 flex items-end p-4">
+              <div class="flex gap-2">
+                <div class="w-8 h-8 rounded-lg bg-white/30 backdrop-blur"></div>
+                <div class="w-16 h-8 rounded-lg bg-white/20 backdrop-blur"></div>
+                <div class="w-10 h-8 rounded-lg bg-white/15 backdrop-blur"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-1">
+              <div>
+                <div class="theme-name font-black">Midnight</div>
+                <div class="theme-desc text-xs mt-0.5">Dark mode, pure focus</div>
+              </div>
+              <div class="theme-check w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-bold"></div>
+            </div>
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── ADD HABIT MODAL ────────────────────────────────────────────────── -->
+  <div id="addModal" class="fixed inset-0 z-50 hidden flex items-end md:items-center justify-center">
+    <div class="modal-backdrop absolute inset-0" onclick="closeAddModal()"></div>
+    <div class="modal-card relative w-full max-w-md mx-4 mb-0 md:mb-auto p-7 rounded-t-3xl md:rounded-3xl z-10">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="modal-title text-xl font-black">New Habit</h2>
+        <button onclick="closeAddModal()" class="modal-close w-8 h-8 rounded-full flex items-center justify-center text-lg">×</button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="form-label block text-sm font-semibold mb-1">Habit Name *</label>
+          <input id="habitName" type="text" placeholder="e.g. Morning meditation" class="form-input w-full px-4 py-3 rounded-xl" />
+        </div>
+        <div>
+          <label class="form-label block text-sm font-semibold mb-1">Description</label>
+          <input id="habitDesc" type="text" placeholder="Optional note..." class="form-input w-full px-4 py-3 rounded-xl" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="form-label block text-sm font-semibold mb-1">Category</label>
+            <select id="habitCategory" class="form-input w-full px-4 py-3 rounded-xl">
+              <option value="general">General</option>
+              <option value="health">Health</option>
+              <option value="learning">Learning</option>
+              <option value="mindfulness">Mindfulness</option>
+              <option value="productivity">Productivity</option>
+              <option value="fitness">Fitness</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label block text-sm font-semibold mb-1">Frequency</label>
+            <select id="habitFrequency" class="form-input w-full px-4 py-3 rounded-xl">
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="weekdays">Weekdays</option>
+              <option value="weekends">Weekends</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="form-label block text-sm font-semibold mb-2">Color</label>
+          <div class="flex gap-3 flex-wrap">
+            <button class="color-btn w-8 h-8 rounded-full ring-2 ring-offset-2 ring-transparent selected" style="background:#22c55e" data-color="#22c55e" onclick="selectColor(this)"></button>
+            <button class="color-btn w-8 h-8 rounded-full ring-2 ring-offset-2 ring-transparent" style="background:#3b82f6" data-color="#3b82f6" onclick="selectColor(this)"></button>
+            <button class="color-btn w-8 h-8 rounded-full ring-2 ring-offset-2 ring-transparent" style="background:#f59e0b" data-color="#f59e0b" onclick="selectColor(this)"></button>
+            <button class="color-btn w-8 h-8 rounded-full ring-2 ring-offset-2 ring-transparent" style="background:#ef4444" data-color="#ef4444" onclick="selectColor(this)"></button>
+            <button class="color-btn w-8 h-8 rounded-full ring-2 ring-offset-2 ring-transparent" style="background:#8b5cf6" data-color="#8b5cf6" onclick="selectColor(this)"></button>
+            <button class="color-btn w-8 h-8 rounded-full ring-2 ring-offset-2 ring-transparent" style="background:#ec4899" data-color="#ec4899" onclick="selectColor(this)"></button>
+            <button class="color-btn w-8 h-8 rounded-full ring-2 ring-offset-2 ring-transparent" style="background:#06b6d4" data-color="#06b6d4" onclick="selectColor(this)"></button>
+            <button class="color-btn w-8 h-8 rounded-full ring-2 ring-offset-2 ring-transparent" style="background:#f97316" data-color="#f97316" onclick="selectColor(this)"></button>
+          </div>
+        </div>
+        <div id="habitError" class="error-msg hidden text-sm px-4 py-2 rounded-lg"></div>
+        <button onclick="submitHabit()" class="btn-primary w-full py-3 rounded-xl font-bold text-white">Add Habit 🌱</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ──────────────────────────────────────────────────────────── -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div class="toast-inner px-5 py-3 rounded-2xl font-semibold text-sm shadow-xl"></div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+/* ═══════════════════════════════════════════════════════════
+   HAPTO — THEME SYSTEM
+   4 themes: forest | ocean | dusk | midnight
+═══════════════════════════════════════════════════════════ */
+
+/* ── FOREST (Default) ─────────────────────────────────── */
+[data-theme="forest"] {
+  --bg:           #f0f7f0;
+  --bg-secondary: #e2f0e2;
+  --surface:      #ffffff;
+  --surface-2:    #f5fbf5;
+  --border:       #c8e6c8;
+  --accent:       #2d7a45;
+  --accent-2:     #4caf72;
+  --accent-glow:  rgba(45,122,69,0.15);
+  --text-primary: #1a2e1a;
+  --text-secondary: #4a6a4a;
+  --text-muted:   #7a9a7a;
+  --nav-bg:       rgba(240,247,240,0.85);
+  --card-shadow:  0 2px 20px rgba(45,122,69,0.08);
+  --btn-text:     #ffffff;
+  --error-bg:     #fef2f2;
+  --error-text:   #dc2626;
+  --complete-bg:  rgba(45,122,69,0.06);
+  --stat-bg:      linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+
+/* ── OCEAN ────────────────────────────────────────────── */
+[data-theme="ocean"] {
+  --bg:           #eef4fb;
+  --bg-secondary: #ddeaf7;
+  --surface:      #ffffff;
+  --surface-2:    #f4f8fd;
+  --border:       #bcd6f0;
+  --accent:       #1a6fa8;
+  --accent-2:     #3d9dd4;
+  --accent-glow:  rgba(26,111,168,0.15);
+  --text-primary: #0d2a3f;
+  --text-secondary: #2a5a80;
+  --text-muted:   #6a90b0;
+  --nav-bg:       rgba(238,244,251,0.85);
+  --card-shadow:  0 2px 20px rgba(26,111,168,0.08);
+  --btn-text:     #ffffff;
+  --error-bg:     #fef2f2;
+  --error-text:   #dc2626;
+  --complete-bg:  rgba(26,111,168,0.06);
+  --stat-bg:      linear-gradient(135deg, #dbeafe, #bfdbfe);
+}
+
+/* ── DUSK ─────────────────────────────────────────────── */
+[data-theme="dusk"] {
+  --bg:           #fdf8f0;
+  --bg-secondary: #faeee0;
+  --surface:      #ffffff;
+  --surface-2:    #fef9f5;
+  --border:       #f0d8b8;
+  --accent:       #c0692a;
+  --accent-2:     #e88a4a;
+  --accent-glow:  rgba(192,105,42,0.15);
+  --text-primary: #2d1a0a;
+  --text-secondary: #6b3d1a;
+  --text-muted:   #a0704a;
+  --nav-bg:       rgba(253,248,240,0.85);
+  --card-shadow:  0 2px 20px rgba(192,105,42,0.08);
+  --btn-text:     #ffffff;
+  --error-bg:     #fef2f2;
+  --error-text:   #dc2626;
+  --complete-bg:  rgba(192,105,42,0.06);
+  --stat-bg:      linear-gradient(135deg, #fef3c7, #fde68a);
+}
+
+/* ── MIDNIGHT ─────────────────────────────────────────── */
+[data-theme="midnight"] {
+  --bg:           #0d0f14;
+  --bg-secondary: #141720;
+  --surface:      #1a1d28;
+  --surface-2:    #20243a;
+  --border:       #2a2f45;
+  --accent:       #7c6af7;
+  --accent-2:     #a594ff;
+  --accent-glow:  rgba(124,106,247,0.2);
+  --text-primary: #e8e8f0;
+  --text-secondary: #9090b8;
+  --text-muted:   #5a5a80;
+  --nav-bg:       rgba(13,15,20,0.9);
+  --card-shadow:  0 2px 30px rgba(0,0,0,0.5);
+  --btn-text:     #ffffff;
+  --error-bg:     rgba(220,38,38,0.15);
+  --error-text:   #f87171;
+  --complete-bg:  rgba(124,106,247,0.08);
+  --stat-bg:      linear-gradient(135deg, #1e1b4b, #312e81);
+}
+
+/* ── Theme Preview Gradients ──────────────────────────── */
+.forest-preview   { background: linear-gradient(135deg, #2d7a45 0%, #4caf72 50%, #86efac 100%); }
+.ocean-preview    { background: linear-gradient(135deg, #1a6fa8 0%, #3d9dd4 50%, #7dd3fc 100%); }
+.dusk-preview     { background: linear-gradient(135deg, #c0692a 0%, #e88a4a 50%, #fbbf80 100%); }
+.midnight-preview { background: linear-gradient(135deg, #0d0f14 0%, #312e81 50%, #7c6af7 100%); }
